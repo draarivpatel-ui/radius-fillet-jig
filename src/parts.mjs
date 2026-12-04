@@ -52,11 +52,11 @@ export function cornerTemplateOutline(radiusSmall, radiusLarge) {
     [radiusSmall, 0],
     [size, 0],
     [size, size - radiusLarge],
-    ...arcIntermediatePoints(size - radiusLarge, size - radiusLarge, radiusLarge, 0, halfPi, segments),
+    ...arcIntermediatePoints(size, size, radiusLarge, 1.5 * Math.PI, Math.PI, segments),
     [size - radiusLarge, size],
     [0, size],
     [0, radiusSmall],
-    ...arcIntermediatePoints(radiusSmall, radiusSmall, radiusSmall, Math.PI, Math.PI + halfPi, segments)
+    ...arcIntermediatePoints(0, 0, radiusSmall, halfPi, 0, segments)
   ];
   return { outline, segments };
 }
@@ -67,12 +67,13 @@ export function makeCornerTemplate(radiusSmall, radiusLarge) {
   const { outline, segments } = cornerTemplateOutline(radiusSmall, radiusLarge);
   const zTop = baseThickness;
   const zFenceTop = baseThickness + fenceHeight;
+  const zFenceBase = zTop - 0.4;
   const margin = 2;
   const meshes = [createPrismXY(outline, 0, baseThickness)];
-  meshes.push(createBox(radiusSmall + margin, 0, zTop, size - fenceWidth - margin, fenceWidth, zFenceTop));
-  meshes.push(createBox(0, radiusSmall + margin, zTop, fenceWidth, size - fenceWidth - margin, zFenceTop));
-  meshes.push(createBox(margin, size - fenceWidth, zTop, size - radiusLarge - margin, size, zFenceTop));
-  meshes.push(createBox(size - fenceWidth, margin, zTop, size, size - radiusLarge - margin, zFenceTop));
+  meshes.push(createBox(radiusSmall + margin, 0, zFenceBase, size - fenceWidth - margin, fenceWidth, zFenceTop));
+  meshes.push(createBox(0, radiusSmall + margin, zFenceBase, fenceWidth, size - fenceWidth - margin, zFenceTop));
+  meshes.push(createBox(margin, size - fenceWidth, zFenceBase, size - radiusLarge - margin, size, zFenceTop));
+  meshes.push(createBox(size - fenceWidth, margin, zFenceBase, size, size - radiusLarge - margin, zFenceTop));
   const mesh = combineMeshes(meshes);
   const radialErrorSmall = chordalRadiusError(radiusSmall, segments);
   const radialErrorLarge = chordalRadiusError(radiusLarge, segments);
@@ -90,7 +91,8 @@ export function makeCornerTemplate(radiusSmall, radiusLarge) {
       minimumWallMm: Math.min(baseThickness, fenceWidth),
       manifoldShellsExpected: meshes.length,
       alignmentFenceCount: 4,
-      raisedFenceHeightMm: fenceHeight
+      raisedFenceHeightMm: fenceHeight,
+      fenceEmbedMm: zTop - zFenceBase
     }
   };
 }

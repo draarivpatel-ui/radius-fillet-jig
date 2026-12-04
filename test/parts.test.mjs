@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { signedArea2D, triangulatePolygon, validateMesh } from '../src/geometry.mjs';
-import { DESIGN, cornerTemplateDimensions, makeAllParts, makeCenterFinder, makeStorageTray, socketedLeftWallOutline } from '../src/parts.mjs';
+import { DESIGN, cornerTemplateDimensions, makeAllParts, makeCenterFinder, makeStorageTray, socketedLeftWallOutline, cornerTemplateOutline } from '../src/parts.mjs';
 
 test('part set contains exactly four dual-radius templates plus tray and center finder', () => {
   const parts = makeAllParts();
@@ -23,6 +23,17 @@ test('all generated printable parts are manifold positive-volume and fit a 180 m
   }
 });
 
+test('dual-radius template arcs are concave corner-centered fillet references', () => {
+  for (const [radiusSmall, radiusLarge] of DESIGN.radiusPairs) {
+    const size = radiusLarge + 35;
+    const { outline, segments } = cornerTemplateOutline(radiusSmall, radiusLarge);
+    const smallArc = outline.filter(([x, y]) => x > 1e-7 && y > 1e-7 && Math.abs(Math.hypot(x, y) - radiusSmall) < 1e-7);
+    const largeArc = outline.filter(([x, y]) => x < size - 1e-7 && y < size - 1e-7 && Math.abs(Math.hypot(size - x, size - y) - radiusLarge) < 1e-7);
+    assert.equal(smallArc.length, segments - 1, `R${radiusSmall} arc must be centered on the lower-left corner`);
+    assert.equal(largeArc.length, segments - 1, `R${radiusLarge} arc must be centered on the upper-right corner`);
+  }
+});
+
 test('dual-radius template dimensions and fences satisfy design envelopes', () => {
   assert.deepEqual(cornerTemplateDimensions(40, 45), {
     radiusSmall: 40,
@@ -36,6 +47,7 @@ test('dual-radius template dimensions and fences satisfy design envelopes', () =
   for (const part of makeAllParts().filter((item) => item.kind === 'corner-template')) {
     assert.equal(part.spec.alignmentFenceCount, 4);
     assert.ok(part.spec.raisedFenceHeightMm >= 4);
+    assert.ok(part.spec.fenceEmbedMm >= 0.2, `${part.fileName}: rails must overlap the base volume`);
     assert.ok(part.spec.maxRadialDeviationMm <= 0.05, `${part.fileName}: ${part.spec.maxRadialDeviationMm}`);
     assert.ok(part.spec.dimensions.size <= 80);
   }

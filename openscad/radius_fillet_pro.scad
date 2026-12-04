@@ -33,9 +33,9 @@ function arc_pts(cx, cy, r, a0, a1, n) =
 
 function template_outline(r1, r2, s, n = 72) = concat(
   [[r1, 0], [s, 0], [s, s - r2]],
-  arc_pts(s - r2, s - r2, r2, 0, 90, n),
+  arc_pts(s, s, r2, 270, 180, n),
   [[s - r2, s], [0, s], [0, r1]],
-  arc_pts(r1, r1, r1, 180, 270, n)
+  arc_pts(0, 0, r1, 90, 0, n)
 );
 
 module corner_template(r1 = radius_small, r2 = radius_large) {
@@ -48,12 +48,12 @@ module corner_template(r1 = radius_small, r2 = radius_large) {
       polygon(template_outline(r1, r2, s));
 
     // Raised dual-reference rails for the lower-left radius.
-    translate([r1 + margin, 0, z0]) cube([s - r1 - fence_width - 2 * margin, fence_width, fence_height]);
-    translate([0, r1 + margin, z0]) cube([fence_width, s - r1 - fence_width - 2 * margin, fence_height]);
+    translate([r1 + margin, 0, z0 - 0.4]) cube([s - r1 - fence_width - 2 * margin, fence_width, fence_height + 0.4]);
+    translate([0, r1 + margin, z0 - 0.4]) cube([fence_width, s - r1 - fence_width - 2 * margin, fence_height + 0.4]);
 
     // Raised dual-reference rails for the upper-right radius.
-    translate([margin, s - fence_width, z0]) cube([s - r2 - 2 * margin, fence_width, fence_height]);
-    translate([s - fence_width, margin, z0]) cube([fence_width, s - r2 - 2 * margin, fence_height]);
+    translate([margin, s - fence_width, z0 - 0.4]) cube([s - r2 - 2 * margin, fence_width, fence_height + 0.4]);
+    translate([s - fence_width, margin, z0 - 0.4]) cube([fence_width, s - r2 - 2 * margin, fence_height + 0.4]);
 
     // Recessed-looking labels are represented as shallow embossed rectangles so the model stays zero-hardware.
     translate([s * 0.38, s * 0.42, z0]) cube([12, 2, 1.2]);
