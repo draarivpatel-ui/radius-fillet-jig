@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RadiusFillet Pro Calculator</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --ink: #17202a;
+      --muted: #5b6570;
+      --line: #b8c0c8;
+      --accent: #0f6cbd;
+      --accent-2: #c43d4b;
+      --panel: rgba(127, 127, 127, 0.11);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+    h1 { margin: 0 0 4px; font-size: clamp(1.7rem, 4vw, 2.6rem); }
+    h2 { margin: 0 0 14px; font-size: 1.1rem; }
+    .subtle { color: var(--muted); margin-top: 0; }
+    .grid { display: grid; grid-template-columns: minmax(280px, 0.9fr) minmax(320px, 1.1fr); gap: 18px; align-items: start; }
+    .card { border: 1px solid var(--line); border-radius: 14px; padding: 18px; background: var(--panel); }
+    form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: grid; gap: 5px; font-size: 0.92rem; font-weight: 650; }
+    input {
+      width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px;
+      font: inherit; color: inherit; background: Canvas;
+    }
+    input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+    .result { border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: Canvas; }
+    .result b { display: block; font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .result span { font-variant-numeric: tabular-nums; font-size: 1.18rem; font-weight: 700; }
+    svg { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 12px; background: Canvas; }
+    .diagram-label { font-size: 11px; fill: currentColor; font-weight: 650; }
+    .error { color: var(--accent-2); font-weight: 700; min-height: 1.4em; }
+    .note { font-size: 0.9rem; color: var(--muted); }
+    code { background: var(--panel); padding: 0.1em 0.3em; border-radius: 4px; }
+    @media (max-width: 760px) { .grid, form, .results { grid-template-columns: 1fr; } main { padding: 14px; } }
+    @media (prefers-color-scheme: dark) { :root { --ink: #e8edf2; --muted: #aab4bf; --line: #4a5663; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>RadiusFillet Pro</h1>
+  <p class="subtle">Offline corner-radius chord/sagitta, router-bearing offset, and material-removal calculator. All computation runs locally in this page.</p>
+
+  <section class="grid" aria-label="calculator and diagram">
+    <div class="card">
+      <h2>Inputs</h2>
+      <form id="controls">
+        <label>Corner radius (mm)
+          <input id="radius" type="number" min="0.1" step="0.1" value="25" required>
+        </label>
+        <label>Arc angle (degrees)
+          <input id="angle" type="number" min="1" max="180" step="1" value="90" required>
+        </label>
+        <label>Router cutter diameter (mm)
+          <input id="cutter" type="number" min="0.1" step="0.1" value="12.7" required>
+        </label>
+        <label>Guide bearing diameter (mm)
+          <input id="bearing" type="number" min="0.1" step="0.1" value="9.5" required>
+        </label>
+        <label>Stock thickness (mm)
+          <input id="thickness" type="number" min="0.1" step="0.1" value="18" required>
+        </label>
+        <label>Material density (g/cm³)
+          <input id="density" type="number" min="0.01" step="0.01" value="0.70" required>
+        </label>
+      </form>
+      <p id="error" class="error" role="alert"></p>
+      <div class="results" aria-live="polite">
+        <div class="result"><b>Chord length</b><span id="chordOut">—</span></div>
+        <div class="result"><b>Sagitta</b><span id="sagittaOut">—</span></div>
+        <div class="result"><b>Bearing template offset</b><span id="offsetOut">—</span></div>
+        <div class="result"><b>Area removed</b><span id="areaOut">—</span></div>
+        <div class="result"><b>Volume removed</b><span id="volumeOut">—</span></div>
+        <div class="result"><b>Approx. mass removed</b><span id="massOut">—</span></div>
+      </div>
+      <p class="note">Bearing offset is <code>(cutter diameter − bearing diameter) / 2</code>. Positive means the template edge is offset outside the finished cut for a bearing smaller than the cutter; reverse the offset direction if your bearing is oversized or your cutter geometry differs.</p>
+    </div>
+
+    <div class="card">
+      <h2>Live SVG geometry diagram</h2>
+      <svg id="diagram" viewBox="0 0 300 250" role="img" aria-labelledby="diagramTitle diagramDesc">
+        <title id="diagramTitle">Radius chord and sagitta diagram</title>
+        <desc id="diagramDesc">A circular arc with its chord and sagitta updating from the calculator inputs.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 z" fill="#c43d4b"></path>
+          </marker>
+        </defs>
+        <line x1="20" y1="205" x2="280" y2="205" stroke="currentColor" stroke-opacity="0.25"></line>
+        <line x1="75" y1="25" x2="75" y2="230" stroke="currentColor" stroke-opacity="0.25"></line>
+        <circle id="centerPoint" cx="75" cy="205" r="3.5" fill="#0f6cbd"></circle>
+        <path id="arcPath" fill="none" stroke="#0f6cbd" stroke-width="5" stroke-linecap="round"></path>
+        <line id="chordLine" stroke="#c43d4b" stroke-width="2.5"></line>
+        <line id="sagittaLine" stroke="#c43d4b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"></line>
+        <circle id="endA" r="4" fill="#17202a"></circle>
+        <circle id="endB" r="4" fill="#17202a"></circle>
+        <text id="radiusLabel" class="diagram-label" x="82" y="198">R</text>
+        <text id="chordLabel" class="diagram-label">chord</text>
+        <text id="sagittaLabel" class="diagram-label">sagitta</text>
+      </svg>
+      <p class="note">The diagram is illustrative and rescales automatically. Numeric outputs remain in millimetres and cubic millimetres.</p>
+    </div>
+  </section>
+</main>
+<script src="./src/calculator.js"></script>
+<script>
+(function () {
+  'use strict';
+  const calc = globalThis.RadiusFilletCalc;
+  const ids = ['radius', 'angle', 'cutter', 'bearing', 'thickness', 'density'];
+  const input = Object.fromEntries(ids.map((id) => [id, document.getElementById(id)]));
+  const output = {
+    chord: document.getElementById('chordOut'),
+    sagitta: document.getElementById('sagittaOut'),
+    offset: document.getElementById('offsetOut'),
+    area: document.getElementById('areaOut'),
+    volume: document.getElementById('volumeOut'),
+    mass: document.getElementById('massOut'),
+    error: document.getElementById('error')
+  };
+  const svg = {
+    arc: document.getElementById('arcPath'),
+    chord: document.getElementById('chordLine'),
+    sagitta: document.getElementById('sagittaLine'),
+    endA: document.getElementById('endA'),
+    endB: document.getElementById('endB'),
+    chordLabel: document.getElementById('chordLabel'),
+    sagittaLabel: document.getElementById('sagittaLabel')
+  };
+
+  function number(id) { return Number(input[id].value); }
+  function fmt(value, unit, digits) { return `${value.toFixed(digits)} ${unit}`; }
+  function polar(cx, cy, radius, angleDegrees) {
+    const angle = angleDegrees * Math.PI / 180;
+    return [cx + radius * Math.cos(angle), cy - radius * Math.sin(angle)];
+  }
+
+  function draw(radius, angleDegrees) {
+    const cx = 75;
+    const cy = 205;
+    const scale = 145 / Math.max(10, radius);
+    const r = radius * scale;
+    const a0 = 180;
+    const a1 = 180 - angleDegrees;
+    const p0 = polar(cx, cy, r, a0);
+    const p1 = polar(cx, cy, r, a1);
+    const midAngle = 180 - angleDegrees / 2;
+    const arcMid = polar(cx, cy, r, midAngle);
+    const chordMid = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2];
+    svg.arc.setAttribute('d', `M ${p0[0]} ${p0[1]} A ${r} ${r} 0 0 1 ${p1[0]} ${p1[1]}`);
+    for (const [line, a, b] of [[svg.chord, p0, p1], [svg.sagitta, chordMid, arcMid]]) {
+      line.setAttribute('x1', a[0]); line.setAttribute('y1', a[1]);
+      line.setAttribute('x2', b[0]); line.setAttribute('y2', b[1]);
+    }
+    svg.endA.setAttribute('cx', p0[0]); svg.endA.setAttribute('cy', p0[1]);
+    svg.endB.setAttribute('cx', p1[0]); svg.endB.setAttribute('cy', p1[1]);
+    svg.chordLabel.setAttribute('x', chordMid[0] + 8);
+    svg.chordLabel.setAttribute('y', chordMid[1] + 16);
+    svg.sagittaLabel.setAttribute('x', (chordMid[0] + arcMid[0]) / 2 + 8);
+    svg.sagittaLabel.setAttribute('y', (chordMid[1] + arcMid[1]) / 2 - 6);
+  }
+
+  function update() {
+    try {
+      const radius = number('radius');
+      const angleDegrees = number('angle');
+      const result = calc.calculateAll({
+        radius,
+        angleDegrees,
+        cutterDiameter: number('cutter'),
+        bearingDiameter: number('bearing'),
+        stockThickness: number('thickness'),
+        density: number('density')
+      });
+      output.error.textContent = '';
+      output.chord.textContent = fmt(result.chord, 'mm', 3);
+      output.sagitta.textContent = fmt(result.sagitta, 'mm', 3);
+      output.offset.textContent = fmt(result.bearingOffset, 'mm', 3);
+      output.area.textContent = fmt(result.removalArea, 'mm²', 2);
+      output.volume.textContent = fmt(result.removalVolume, 'mm³', 1);
+      output.mass.textContent = fmt(result.removalMassGrams, 'g', 2);
+      draw(radius, angleDegrees);
+    } catch (error) {
+      output.error.textContent = error.message;
+    }
+  }
+
+  for (const control of Object.values(input)) control.addEventListener('input', update);
+  update();
+}());
+</script>
+</body>
+</html>

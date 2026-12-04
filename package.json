@@ -1,0 +1,15 @@
+{
+  "name": "radius-fillet-pro",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency parametric corner-radius template and scribing jig generator",
+  "scripts": {
+    "build": "node src/generate-stl.mjs",
+    "test": "node --test",
+    "audit": "node src/generate-stl.mjs && node src/audit.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
