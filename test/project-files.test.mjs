@@ -9,7 +9,19 @@ const readProjectFile = (name) => fs.readFileSync(path.join(root, name), 'utf8')
 
 test('offline calculator has no external network dependency and includes required controls', () => {
   const html = readProjectFile('index.html');
-  assert.doesNotMatch(html, /https?:\/\//i);
+  for (const tag of [
+    '<meta property="og:title" content="RadiusFillet Pro - Corner Template Jig Kit">',
+    '<meta property="og:description" content="Offline radius, fillet, and router-bearing calculators with a parametric corner-template jig set and printable OpenSCAD/binary STL geometry.">',
+    '<meta property="og:url" content="https://aariv.xyz/radius-fillet-jig/">',
+    '<meta property="og:image" content="https://aariv.xyz/radius-fillet-jig/docs/og-preview.png">',
+    '<meta name="twitter:card" content="summary_large_image">',
+    '<meta name="twitter:image" content="https://aariv.xyz/radius-fillet-jig/docs/og-preview.png">',
+  ]) {
+    assert.ok(html.includes(tag), tag);
+  }
+  const socialMetaPattern = /<meta (?:property|name)="(?:og:url|og:image|twitter:image)" content="https:\/\/aariv\.xyz\/radius-fillet-jig\/[^"]*">/g;
+  assert.equal((html.match(socialMetaPattern) || []).length, 3);
+  assert.doesNotMatch(html.replace(socialMetaPattern, ''), /https?:\/\//i);
   assert.doesNotMatch(html, /cdn\./i);
   assert.match(html, /<script src="\.\/src\/calculator\.js"><\/script>/);
   for (const id of ['radius', 'angle', 'cutter', 'bearing', 'thickness', 'density']) {
