@@ -1,0 +1,65 @@
+{
+  "artifacts": {
+    "center-finder-90deg-scribing-gauge.stl": "ad446daa9e52c360100004115131fea6910c88f9b2420838e93a9c8b6a669902",
+    "corner-template-r10-r15.stl": "92b556e74785d3881dacd6cf9e244134cff55ef09d7eb528c0d78438aecbc9df",
+    "corner-template-r20-r25.stl": "c5dd8163e7f0ee33f90e98e1f3f47183a31579b33b5b6e91c9fc5149300ab751",
+    "corner-template-r30-r35.stl": "9e8be7aba1d269a8e2709d7e0638fdf6cdd3213e248e9053ccf9b839ab12c4e7",
+    "corner-template-r40-r45.stl": "cf04d7881a258e56e328206c69fccbc7ab09bc1b5a0d5f9cdf50b2e89423bca6",
+    "storage-tray-dovetail.stl": "974827d6ea2ec64577a97a16535f98f21a46b20222a6a97fe4b437eea68c27e8"
+  },
+  "bedLimitMm": [
+    180.0,
+    180.0
+  ],
+  "clearanceMm": 0.4,
+  "coordinateSystem": "print-oriented right-handed millimetres, +Z upward",
+  "minimumRequiredClearanceMm": 0.35,
+  "minimumWallMm": 2.6,
+  "requiredMinimumWallMm": 2.4,
+  "schema": "radius-fillet-pro-dimensions/v1",
+  "template": {
+    "baseThicknessMm": 8.0,
+    "fenceEmbedMm": 1.0,
+    "fenceHeightMm": 5.0,
+    "fenceWidthMm": 5.0,
+    "radiusPairs": [
+      [
+        10,
+        15
+      ],
+      [
+        20,
+        25
+      ],
+      [
+        30,
+        35
+      ],
+      [
+        40,
+        45
+      ]
+    ]
+  },
+  "tray": {
+    "baseThicknessMm": 6.0,
+    "connectorCentersYmm": [
+      45.0,
+      131.0
+    ],
+    "dividerThicknessMm": 3.0,
+    "keyProjectionMm": 3.6,
+    "keyRootWidthMm": 7.2,
+    "keyTipWidthMm": 13.2,
+    "keyUndersideAngleDegrees": 45,
+    "leftWallThicknessMm": 7.0,
+    "pocketRibCount": 0,
+    "sizeMm": 176.0,
+    "socketDepthMm": 4,
+    "socketInnerWidthMm": 14,
+    "socketMouthWidthMm": 8,
+    "totalHeightMm": 18.0,
+    "wallThicknessMm": 3.0
+  },
+  "units": "millimetres"
+}

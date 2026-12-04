@@ -3,13 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Zero-dependency parametric corner-radius template and scribing jig generator",
+  "description": "Parametric corner-radius template and scribing jig generator with boolean-verified single-shell STL artifacts",
   "scripts": {
-    "build": "node src/generate-stl.mjs",
-    "test": "node --test",
-    "audit": "node src/generate-stl.mjs && node src/audit.mjs"
+    "build": "python3 cad/generate_radius.py",
+    "test": "python3 cad/generate_radius.py && node --test",
+    "audit": "python3 cad/generate_radius.py && node src/audit.mjs"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=18",
+    "python": ">=3.9"
   }
 }

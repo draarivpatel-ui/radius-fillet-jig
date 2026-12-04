@@ -51,7 +51,8 @@ test('parametric OpenSCAD reference includes all three required mechanisms', () 
   assert.match(scad, /module corner_template/);
   assert.match(scad, /module storage_tray/);
   assert.match(scad, /module center_finder/);
-  assert.match(scad, /dovetail_rib/);
+  assert.match(scad, /dovetail_key/);
+  assert.doesNotMatch(scad, /dovetail_rib\s*\(/);
   assert.match(scad, /radius_small/);
   assert.match(scad, /radius_large/);
   assert.doesNotMatch(scad, /^\s*(include|use)\s*</m);
@@ -66,6 +67,16 @@ test('MakerWorld draft makes real-photo requirement explicit and avoids fake cla
   assert.match(listing, /No local filesystem paths/i);
   assert.doesNotMatch(listing, /[A-Za-z]:[\\/]|\/Users\/|\/home\//);
   assert.doesNotMatch(listing, /successfully printed|tested on my printer|perfect fit/i);
+});
+
+test('documentation discloses CAD-only imagery, removed pocket ribs, and supported dovetail keys', () => {
+  const readme = readProjectFile('README.md');
+  assert.match(readme, /CAD-render or diagram images only/i);
+  assert.match(readme, /not physical-print photographs/i);
+  assert.match(readme, /former fixed pocket ribs are removed/i);
+  assert.match(readme, /45 degrees/i);
+  assert.match(readme, /manifold3d/i);
+  assert.doesNotMatch(readme, /dependency-free JavaScript STL generator|constituent solids are independently closed/i);
 });
 
 test('documentation avoids machine-specific absolute paths', () => {

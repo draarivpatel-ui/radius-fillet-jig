@@ -1,0 +1,225 @@
+{
+  "generatedDeterministically": true,
+  "generator": "RadiusFillet Pro manifold3d boolean generator",
+  "parts": [
+    {
+      "bboxMm": {
+        "max": 0.0,
+        "min": 0.0,
+        "size": 0.0
+      },
+      "fileName": "corner-template-r10-r15.stl",
+      "id": "corner-template-r10-r15",
+      "kind": "corner-template",
+      "radiusLarge": 15,
+      "radiusSmall": 10,
+      "sha256": "92b556e74785d3881dacd6cf9e244134cff55ef09d7eb528c0d78438aecbc9df",
+      "shellCount": 1,
+      "spec": {
+        "alignmentFenceCount": 4,
+        "dimensions": {
+          "baseThickness": 8.0,
+          "fenceHeight": 5.0,
+          "fenceWidth": 5.0,
+          "size": 50.0,
+          "totalHeight": 13.0
+        },
+        "fenceEmbedMm": 1.0,
+        "manifoldShellsExpected": 1,
+        "maxRadialDeviationMm": 0.004518,
+        "minimumWallMm": 5.0,
+        "radialSegments": 32,
+        "raisedFenceHeightMm": 5.0
+      },
+      "triangles": 332,
+      "vertices": 168,
+      "volumeMm3": 21058.784748
+    },
+    {
+      "bboxMm": {
+        "max": 0.0,
+        "min": 0.0,
+        "size": 0.0
+      },
+      "fileName": "corner-template-r20-r25.stl",
+      "id": "corner-template-r20-r25",
+      "kind": "corner-template",
+      "radiusLarge": 25,
+      "radiusSmall": 20,
+      "sha256": "c5dd8163e7f0ee33f90e98e1f3f47183a31579b33b5b6e91c9fc5149300ab751",
+      "shellCount": 1,
+      "spec": {
+        "alignmentFenceCount": 4,
+        "dimensions": {
+          "baseThickness": 8.0,
+          "fenceHeight": 5.0,
+          "fenceWidth": 5.0,
+          "size": 60.0,
+          "totalHeight": 13.0
+        },
+        "fenceEmbedMm": 1.0,
+        "manifoldShellsExpected": 1,
+        "maxRadialDeviationMm": 0.003808,
+        "minimumWallMm": 5.0,
+        "radialSegments": 45,
+        "raisedFenceHeightMm": 5.0
+      },
+      "triangles": 436,
+      "vertices": 220,
+      "volumeMm3": 25461.042858
+    },
+    {
+      "bboxMm": {
+        "max": 0.0,
+        "min": 0.0,
+        "size": 0.0
+      },
+      "fileName": "corner-template-r30-r35.stl",
+      "id": "corner-template-r30-r35",
+      "kind": "corner-template",
+      "radiusLarge": 35,
+      "radiusSmall": 30,
+      "sha256": "9e8be7aba1d269a8e2709d7e0638fdf6cdd3213e248e9053ccf9b839ab12c4e7",
+      "shellCount": 1,
+      "spec": {
+        "alignmentFenceCount": 4,
+        "dimensions": {
+          "baseThickness": 8.0,
+          "fenceHeight": 5.0,
+          "fenceWidth": 5.0,
+          "size": 70.0,
+          "totalHeight": 13.0
+        },
+        "fenceEmbedMm": 1.0,
+        "manifoldShellsExpected": 1,
+        "maxRadialDeviationMm": 0.00272,
+        "minimumWallMm": 5.0,
+        "radialSegments": 63,
+        "raisedFenceHeightMm": 5.0
+      },
+      "triangles": 580,
+      "vertices": 292,
+      "volumeMm3": 28949.614574
+    },
+    {
+      "bboxMm": {
+        "max": 0.0,
+        "min": 0.0,
+        "size": 0.0
+      },
+      "fileName": "corner-template-r40-r45.stl",
+      "id": "corner-template-r40-r45",
+      "kind": "corner-template",
+      "radiusLarge": 45,
+      "radiusSmall": 40,
+      "sha256": "cf04d7881a258e56e328206c69fccbc7ab09bc1b5a0d5f9cdf50b2e89423bca6",
+      "shellCount": 1,
+      "spec": {
+        "alignmentFenceCount": 4,
+        "dimensions": {
+          "baseThickness": 8.0,
+          "fenceHeight": 5.0,
+          "fenceWidth": 5.0,
+          "size": 80.0,
+          "totalHeight": 13.0
+        },
+        "fenceEmbedMm": 1.0,
+        "manifoldShellsExpected": 1,
+        "maxRadialDeviationMm": 0.002115,
+        "minimumWallMm": 5.0,
+        "radialSegments": 81,
+        "raisedFenceHeightMm": 5.0
+      },
+      "triangles": 734,
+      "vertices": 369,
+      "volumeMm3": 31524.880833
+    },
+    {
+      "bboxMm": {
+        "max": 0.0,
+        "min": 0.0,
+        "size": 0.0
+      },
+      "fileName": "storage-tray-dovetail.stl",
+      "id": "interlocking-dovetail-storage-tray",
+      "kind": "storage-tray",
+      "radiusLarge": null,
+      "radiusSmall": null,
+      "sha256": "974827d6ea2ec64577a97a16535f98f21a46b20222a6a97fe4b437eea68c27e8",
+      "shellCount": 1,
+      "spec": {
+        "dimensions": {
+          "baseThickness": 6.0,
+          "dividerThickness": 3.0,
+          "leftWallThickness": 7.0,
+          "size": 176.0,
+          "totalHeight": 18.0,
+          "wallHeight": 12.0,
+          "wallThickness": 3.0
+        },
+        "dovetailClearanceMm": 0.4,
+        "dovetailKeyCount": 2,
+        "dovetailRibCount": 0,
+        "dovetailSocketCount": 2,
+        "keyUndersideAngleDegrees": 45,
+        "largestTemplateMm": 80.0,
+        "lowerLeftPocket": {
+          "floorZ": 6.0,
+          "x": [
+            7.0,
+            88.5
+          ],
+          "y": [
+            3.0,
+            86.5
+          ]
+        },
+        "manifoldShellsExpected": 1,
+        "minimumWallMm": 3.0,
+        "pocketClearancePerSideMm": 0.75,
+        "pocketInsideMm": 81.5,
+        "pocketRibCount": 0,
+        "xPocketInsideMm": 81.5,
+        "yPocketInsideMm": 83.5
+      },
+      "triangles": 202,
+      "vertices": 103,
+      "volumeMm3": 230382.794667
+    },
+    {
+      "bboxMm": {
+        "max": 0.0,
+        "min": 0.0,
+        "size": 0.0
+      },
+      "fileName": "center-finder-90deg-scribing-gauge.stl",
+      "id": "self-centering-90-degree-center-finder",
+      "kind": "center-finder",
+      "radiusLarge": null,
+      "radiusSmall": null,
+      "sha256": "ad446daa9e52c360100004115131fea6910c88f9b2420838e93a9c8b6a669902",
+      "shellCount": 1,
+      "spec": {
+        "dimensions": {
+          "depth": 95,
+          "height": 16,
+          "width": 140
+        },
+        "jawAngleDegrees": 90,
+        "jawCapacityMarginMm": 9.296465,
+        "jawContactLengthMm": 69.296465,
+        "manifoldShellsExpected": 1,
+        "minimumWallMm": 4,
+        "scribeSlotWidthMm": 2,
+        "stockRangeMm": [
+          10,
+          60
+        ]
+      },
+      "triangles": 36,
+      "vertices": 20,
+      "volumeMm3": 171760.0
+    }
+  ],
+  "units": "millimetres"
+}

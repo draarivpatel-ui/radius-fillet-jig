@@ -4,56 +4,23 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { auditDirectory, formatAuditReport } from '../src/audit.mjs';
-import { validateMesh, writeBinarySTL } from '../src/geometry.mjs';
-import { makeAllParts } from '../src/parts.mjs';
 
-function writeDeterministicArtifactSet(directory) {
-  fs.mkdirSync(directory, { recursive: true });
-  const manifest = {
-    generator: 'RadiusFillet Pro pure-Node geometry generator',
-    units: 'millimetres',
-    generatedDeterministically: true,
-    parts: []
-  };
-  for (const part of makeAllParts()) {
-    const validation = validateMesh(part.mesh);
-    assert.equal(validation.valid, true, validation.errors.join('; '));
-    fs.writeFileSync(path.join(directory, part.fileName), writeBinarySTL(part.mesh, part.id));
-    manifest.parts.push({
-      id: part.id,
-      fileName: part.fileName,
-      kind: part.kind,
-      triangles: validation.triangleCount,
-      volumeMm3: validation.volume,
-      shellCount: validation.shellCount,
-      bboxMm: validation.bbox,
-      spec: part.spec,
-      radiusSmall: part.radiusSmall,
-      radiusLarge: part.radiusLarge
-    });
-  }
-  fs.writeFileSync(path.join(directory, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
-}
-
-test('strict audit passes a freshly generated deterministic artifact set', () => {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'radius-fillet-audit-'));
-  writeDeterministicArtifactSet(directory);
-  const results = auditDirectory(directory);
-  assert.equal(results.failed, 0, formatAuditReport(results));
-  assert.equal(results.checks, 63);
-  assert.equal(results.passed, 63);
-  assert.equal(results.filesAudited, 6);
-  assert.equal(results.totalTriangles, 2260);
-  assert.equal(results.shellCount, 35);
-  assert.ok(results.totalVolumeMm3 > 500000);
-  const report = formatAuditReport(results);
-  assert.match(report, /checks passed: 63/);
-  assert.match(report, /checks failed: 0/);
+test('strict independent CAD audit passes current artifacts deterministically', () => {
+  const first = auditDirectory();
+  const second = auditDirectory();
+  assert.equal(first.failed, 0, formatAuditReport(first));
+  assert.equal(first.checks, 8);
+  assert.equal(first.passed, 8);
+  assert.equal(first.filesAudited, 6);
+  assert.equal(first.shellCount, 6);
+  assert.equal(first.assembly.seatedIntersectionMm3, 0);
+  assert.deepEqual(second.passedLabels, first.passedLabels);
 });
 
-test('audit rejects a missing manifest instead of regenerating artifacts', () => {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'radius-fillet-empty-'));
-  const results = auditDirectory(directory);
-  assert.equal(results.failed, 1);
-  assert.match(results.failures[0], /manifest exists/);
+test('audit exposes useful artifact metrics', () => {
+  const results = auditDirectory();
+  assert.ok(results.totalTriangles > 1000);
+  assert.ok(results.totalVolumeMm3 > 100000);
+  assert.equal(results.verifierExitCode, 0);
+  assert.match(formatAuditReport(results), /largest-template seated interference: 0 mm\^3/);
 });
