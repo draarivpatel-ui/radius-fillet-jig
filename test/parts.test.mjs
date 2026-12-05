@@ -23,7 +23,7 @@ test('canonical dimensions match template, tray, and dovetail design intent', ()
   assert.equal(dimensions.template.baseThicknessMm, 8);
   assert.equal(dimensions.template.fenceEmbedMm, 1);
   assert.equal(dimensions.tray.pocketRibCount, 0);
-  assert.equal(dimensions.tray.keyUndersideAngleDegrees, 45);
+  assert.equal(dimensions.tray.keyUndersideAngleDegrees, 43);
   assert.equal(dimensions.tray.socketMouthWidthMm, 8);
   assert.equal(dimensions.tray.keyRootWidthMm, 7.2);
   assert.deepEqual(cornerTemplateDimensions(40, 45), { radiusSmall: 40, radiusLarge: 45, size: 80, baseThickness: 8, fenceHeight: 5, fenceWidth: 5, totalHeight: 13 });
@@ -41,6 +41,7 @@ test('independent manifold verifier passes every STL and assembly invariant', ()
   for (const part of Object.values(report.files)) {
     assert.equal(part.shells, 1);
     assert.equal(part.downHorizontalArea, 0);
+    assert.equal(part.over45Area, 0);
   }
 });
 

@@ -21,6 +21,7 @@ TRAY_LEFT_WALL = 7.0
 TRAY_DIVIDER = 3.0
 TRAY_WALL_TOP = 18.0
 CONNECTOR_CENTERS = (45.0, 131.0)
+KEY_UNDERSIDE_OVERHANG_DEGREES = 43.0
 
 def close_loop(points):
     out = [tuple(float(v) for v in p) for p in points]
@@ -106,9 +107,11 @@ def key_outline(center):
 
 def trimmed_key(center):
     raw = extrude_xy(key_outline(center),5.0,TRAY_WALL_TOP,'dovetail key blank')
-    profile = [(TRAY_SIZE-0.5,-1),(TRAY_SIZE+4.5,-1),(TRAY_SIZE+4.5,10.5),(TRAY_SIZE-0.5,5.5)]
-    cutter = extrude_xz(profile,-2,TRAY_SIZE+2,'45 degree key underside cutter')
-    return check(Manifold.batch_boolean([raw,cutter],OpType.Subtract),'45 degree supported dovetail key')
+    cutter_run = 5.0*math.tan(math.radians(KEY_UNDERSIDE_OVERHANG_DEGREES))
+    cutter_end = TRAY_SIZE-0.5+cutter_run
+    profile = [(TRAY_SIZE-0.5,-1),(cutter_end,-1),(cutter_end,10.5),(TRAY_SIZE-0.5,5.5)]
+    cutter = extrude_xz(profile,-2,TRAY_SIZE+2,'43 degree key underside cutter')
+    return check(Manifold.batch_boolean([raw,cutter],OpType.Subtract),'43 degree supported dovetail key')
 
 def socket_cutter(center):
     pts = [(-0.5,center-4),(4,center-7),(4,center+7),(-0.5,center+4)]
@@ -137,7 +140,7 @@ def make_tray():
     solid = subtract_all(union,[socket_cutter(c) for c in CONNECTOR_CENTERS],'storage tray socketed union')
     largest=template_dims(40,45)['size']; pocket_inside=min(L['xPocketInside'],L['yPocketInside'])
     return {'id':'interlocking-dovetail-storage-tray','fileName':'storage-tray-dovetail.stl','kind':'storage-tray','solid':solid,
-      'spec':{'dimensions':{'size':TRAY_SIZE,'baseThickness':TRAY_BASE,'wallThickness':TRAY_WALL,'leftWallThickness':TRAY_LEFT_WALL,'dividerThickness':TRAY_DIVIDER,'wallHeight':TRAY_WALL_TOP-TRAY_BASE,'totalHeight':TRAY_WALL_TOP},'pocketInsideMm':pocket_inside,'xPocketInsideMm':L['xPocketInside'],'yPocketInsideMm':L['yPocketInside'],'largestTemplateMm':largest,'pocketClearancePerSideMm':(pocket_inside-largest)/2,'dovetailClearanceMm':CLEARANCE,'pocketRibCount':0,'dovetailRibCount':0,'dovetailSocketCount':2,'dovetailKeyCount':2,'keyUndersideAngleDegrees':45,'minimumWallMm':3.0,'manifoldShellsExpected':1,'lowerLeftPocket':L['lowerLeftPocket']}}
+      'spec':{'dimensions':{'size':TRAY_SIZE,'baseThickness':TRAY_BASE,'wallThickness':TRAY_WALL,'leftWallThickness':TRAY_LEFT_WALL,'dividerThickness':TRAY_DIVIDER,'wallHeight':TRAY_WALL_TOP-TRAY_BASE,'totalHeight':TRAY_WALL_TOP},'pocketInsideMm':pocket_inside,'xPocketInsideMm':L['xPocketInside'],'yPocketInsideMm':L['yPocketInside'],'largestTemplateMm':largest,'pocketClearancePerSideMm':(pocket_inside-largest)/2,'dovetailClearanceMm':CLEARANCE,'pocketRibCount':0,'dovetailRibCount':0,'dovetailSocketCount':2,'dovetailKeyCount':2,'keyUndersideAngleDegrees':KEY_UNDERSIDE_OVERHANG_DEGREES,'minimumWallMm':3.0,'manifoldShellsExpected':1,'lowerLeftPocket':L['lowerLeftPocket']}}
 
 def center_outline():
     return [(0,0),(20,0),(69,49),(69,82),(71,82),(71,49),(120,0),(140,0),(140,95),(0,95)]
@@ -184,7 +187,7 @@ def make_parts():
 def generate(outdir):
     out=Path(outdir); out.mkdir(parents=True,exist_ok=True)
     parts=make_parts(); manifest={'generator':'RadiusFillet Pro manifold3d boolean generator','units':'millimetres','generatedDeterministically':True,'parts':[]}
-    dims={'schema':'radius-fillet-pro-dimensions/v1','units':'millimetres','coordinateSystem':'print-oriented right-handed millimetres, +Z upward','clearanceMm':CLEARANCE,'minimumRequiredClearanceMm':MIN_CLEARANCE,'minimumWallMm':MIN_WALL,'requiredMinimumWallMm':REQUIRED_WALL,'bedLimitMm':BED_LIMIT,'template':{'baseThicknessMm':TEMPLATE_BASE,'fenceHeightMm':FENCE_HEIGHT,'fenceWidthMm':FENCE_WIDTH,'radiusPairs':RADIUS_PAIRS,'fenceEmbedMm':1.0},'tray':{'sizeMm':TRAY_SIZE,'baseThicknessMm':TRAY_BASE,'wallThicknessMm':TRAY_WALL,'leftWallThicknessMm':TRAY_LEFT_WALL,'dividerThicknessMm':TRAY_DIVIDER,'totalHeightMm':TRAY_WALL_TOP,'connectorCentersYmm':CONNECTOR_CENTERS,'pocketRibCount':0,'keyUndersideAngleDegrees':45,'socketMouthWidthMm':8,'socketInnerWidthMm':14,'socketDepthMm':4,'keyRootWidthMm':7.2,'keyTipWidthMm':13.2,'keyProjectionMm':3.6},'artifacts':{}}
+    dims={'schema':'radius-fillet-pro-dimensions/v1','units':'millimetres','coordinateSystem':'print-oriented right-handed millimetres, +Z upward','clearanceMm':CLEARANCE,'minimumRequiredClearanceMm':MIN_CLEARANCE,'minimumWallMm':MIN_WALL,'requiredMinimumWallMm':REQUIRED_WALL,'bedLimitMm':BED_LIMIT,'template':{'baseThicknessMm':TEMPLATE_BASE,'fenceHeightMm':FENCE_HEIGHT,'fenceWidthMm':FENCE_WIDTH,'radiusPairs':RADIUS_PAIRS,'fenceEmbedMm':1.0},'tray':{'sizeMm':TRAY_SIZE,'baseThicknessMm':TRAY_BASE,'wallThicknessMm':TRAY_WALL,'leftWallThicknessMm':TRAY_LEFT_WALL,'dividerThicknessMm':TRAY_DIVIDER,'totalHeightMm':TRAY_WALL_TOP,'connectorCentersYmm':CONNECTOR_CENTERS,'pocketRibCount':0,'keyUndersideAngleDegrees':KEY_UNDERSIDE_OVERHANG_DEGREES,'socketMouthWidthMm':8,'socketInnerWidthMm':14,'socketDepthMm':4,'keyRootWidthMm':7.2,'keyTipWidthMm':13.2,'keyProjectionMm':3.6},'artifacts':{}}
     for part in parts:
         sha,tris,verts=write_stl(out/part['fileName'],part['solid'],part['id'])
         bbox=np.asarray(part['solid'].bounding_box(),dtype=float)

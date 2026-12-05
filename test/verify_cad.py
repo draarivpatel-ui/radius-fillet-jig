@@ -57,11 +57,16 @@ def topology(v,f):
         else: owners[x]=ti
     shells=len({find(i) for i in range(len(ff))})
     volume=sum(np.dot(vv[0],np.cross(vv[1],vv[2]))/6 for vv in np.array(verts)[ff])
-    vv=np.array(verts); down=0.0; bed=vv[:,2].min()
+    vv=np.array(verts); down=0.0; over45=0.0; bed=vv[:,2].min()
     for tri in ff:
       a,b,c=vv[tri]; n=np.cross(b-a,c-a); ln=np.linalg.norm(n)
-      if ln and max(a[2],b[2],c[2])-min(a[2],b[2],c[2])<1e-6 and n[2]/ln<-.999999 and a[2]>bed+1e-6: down+=ln/2
-    return {'triangles':len(ff),'shells':shells,'badEdges':len(bad),'windingErrors':wind,'degenerate':deg,'duplicates':dup,'volume':float(volume),'downHorizontalArea':float(down),'bboxMin':vv.min(0).tolist(),'bboxMax':vv.max(0).tolist(),'mesh':trimesh.Trimesh(vv,ff,process=False)}
+      if not ln: continue
+      unit=n/ln; area=ln/2; centroid_z=float((a[2]+b[2]+c[2])/3.0)
+      if max(a[2],b[2],c[2])-min(a[2],b[2],c[2])<1e-6 and unit[2]<-.999999 and a[2]>bed+1e-6: down+=area
+      if unit[2] < 0.0 and centroid_z > 0.25:
+        angle=np.degrees(np.arctan2(-unit[2],np.hypot(unit[0],unit[1])))
+        if angle > 45.0: over45+=area
+    return {'triangles':len(ff),'shells':shells,'badEdges':len(bad),'windingErrors':wind,'degenerate':deg,'duplicates':dup,'volume':float(volume),'downHorizontalArea':float(down),'over45Area':float(over45),'bboxMin':vv.min(0).tolist(),'bboxMax':vv.max(0).tolist(),'mesh':trimesh.Trimesh(vv,ff,process=False)}
 
 def main():
     out={'files':{},'checks':[]}
@@ -75,8 +80,8 @@ def main():
         except Exception:
             manifold_import = False
         t['manifoldImport'] = bool(manifold_import)
-        ok=t['shells']==1 and t['badEdges']==0 and t['windingErrors']==0 and t['degenerate']==0 and t['duplicates']==0 and t['volume']>0 and t['downHorizontalArea']==0 and mesh.is_watertight and mesh.is_winding_consistent and manifold_import
-        out['files'][name]={k:v for k,v in t.items() if k!='mesh'}; out['checks'].append({'name':name+' single clean shell and zero horizontal underside','pass':bool(ok)})
+        ok=t['shells']==1 and t['badEdges']==0 and t['windingErrors']==0 and t['degenerate']==0 and t['duplicates']==0 and t['volume']>0 and t['downHorizontalArea']==0 and t['over45Area']==0 and mesh.is_watertight and mesh.is_winding_consistent and manifold_import
+        out['files'][name]={k:v for k,v in t.items() if k!='mesh'}; out['checks'].append({'name':name+' single clean shell and zero horizontal underside or over-45 area','pass':bool(ok)})
     tray=meshes['storage-tray-dovetail.stl']; templ=meshes['corner-template-r40-r45.stl'].copy()
     templ.apply_translation((7.75,4.75,6.0))
     inter=trimesh.boolean.intersection([tray,templ],engine='manifold')

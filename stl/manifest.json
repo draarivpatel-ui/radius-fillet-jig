@@ -145,7 +145,7 @@
       "kind": "storage-tray",
       "radiusLarge": null,
       "radiusSmall": null,
-      "sha256": "974827d6ea2ec64577a97a16535f98f21a46b20222a6a97fe4b437eea68c27e8",
+      "sha256": "c03a0bc24a689121d7c92dab75aa6eceda66505661011ac9cc5df4b019f5e2a0",
       "shellCount": 1,
       "spec": {
         "dimensions": {
@@ -161,7 +161,7 @@
         "dovetailKeyCount": 2,
         "dovetailRibCount": 0,
         "dovetailSocketCount": 2,
-        "keyUndersideAngleDegrees": 45,
+        "keyUndersideAngleDegrees": 43.0,
         "largestTemplateMm": 80.0,
         "lowerLeftPocket": {
           "floorZ": 6.0,
@@ -182,9 +182,9 @@
         "xPocketInsideMm": 81.5,
         "yPocketInsideMm": 83.5
       },
-      "triangles": 202,
-      "vertices": 103,
-      "volumeMm3": 230382.794667
+      "triangles": 204,
+      "vertices": 104,
+      "volumeMm3": 230369.632825
     },
     {
       "bboxMm": {

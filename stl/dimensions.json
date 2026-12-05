@@ -5,7 +5,7 @@
     "corner-template-r20-r25.stl": "c5dd8163e7f0ee33f90e98e1f3f47183a31579b33b5b6e91c9fc5149300ab751",
     "corner-template-r30-r35.stl": "9e8be7aba1d269a8e2709d7e0638fdf6cdd3213e248e9053ccf9b839ab12c4e7",
     "corner-template-r40-r45.stl": "cf04d7881a258e56e328206c69fccbc7ab09bc1b5a0d5f9cdf50b2e89423bca6",
-    "storage-tray-dovetail.stl": "974827d6ea2ec64577a97a16535f98f21a46b20222a6a97fe4b437eea68c27e8"
+    "storage-tray-dovetail.stl": "c03a0bc24a689121d7c92dab75aa6eceda66505661011ac9cc5df4b019f5e2a0"
   },
   "bedLimitMm": [
     180.0,
@@ -51,7 +51,7 @@
     "keyProjectionMm": 3.6,
     "keyRootWidthMm": 7.2,
     "keyTipWidthMm": 13.2,
-    "keyUndersideAngleDegrees": 45,
+    "keyUndersideAngleDegrees": 43.0,
     "leftWallThicknessMm": 7.0,
     "pocketRibCount": 0,
     "sizeMm": 176.0,

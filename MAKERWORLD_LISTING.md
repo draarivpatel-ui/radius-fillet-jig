@@ -18,7 +18,7 @@ RadiusFillet Pro is a compact layout-and-template system for rounding, checking,
 
 The set includes four dual-radius template blocks covering R10/R15, R20/R25, R30/R35, and R40/R45 mm, raised perpendicular alignment rails, a four-pocket storage tray, a fixed 90 degree center finder, a parametric OpenSCAD reference model, and an offline browser calculator.
 
-The printable STLs are boolean-unioned before export. Each physical part is one watertight manifold shell. The tray has no fixed pocket ribs, so the largest template can seat on the pocket floor without interference. The outward tray-to-tray dovetail keys have 45 degree lower transitions rather than unsupported horizontal undersides.
+The printable STLs are boolean-unioned before export. Each physical part is one watertight manifold shell. The tray has no fixed pocket ribs, so the largest template can seat on the pocket floor without interference. The outward tray-to-tray dovetail keys have 43 degree lower transitions rather than unsupported horizontal undersides.
 
 The corner templates are intended for layout, scribing, sanding guidance, and appropriately secured router-template work. Always clamp the template and workpiece safely. Do not rely on hand pressure alone near rotating tools.
 

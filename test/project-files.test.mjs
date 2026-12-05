@@ -21,7 +21,9 @@ test('offline calculator has no external network dependency and includes require
   }
   const socialMetaPattern = /<meta (?:property|name)="(?:og:url|og:image|twitter:image)" content="https:\/\/aariv\.xyz\/radius-fillet-jig\/[^"]*">/g;
   assert.equal((html.match(socialMetaPattern) || []).length, 3);
-  assert.doesNotMatch(html.replace(socialMetaPattern, ''), /https?:\/\//i);
+  const canonicalTag = '<link rel="canonical" href="https://aariv.xyz/radius-fillet-jig/" />';
+  assert.equal(html.split(canonicalTag).length - 1, 1);
+  assert.doesNotMatch(html.replace(socialMetaPattern, '').replace(canonicalTag, ''), /https?:\/\//i);
   assert.doesNotMatch(html, /cdn\./i);
   assert.match(html, /<script src="\.\/src\/calculator\.js"><\/script>/);
   for (const id of ['radius', 'angle', 'cutter', 'bearing', 'thickness', 'density']) {
@@ -74,7 +76,7 @@ test('documentation discloses CAD-only imagery, removed pocket ribs, and support
   assert.match(readme, /CAD-render or diagram images only/i);
   assert.match(readme, /not physical-print photographs/i);
   assert.match(readme, /former fixed pocket ribs are removed/i);
-  assert.match(readme, /45 degrees/i);
+  assert.match(readme, /43 degrees/i);
   assert.match(readme, /manifold3d/i);
   assert.doesNotMatch(readme, /dependency-free JavaScript STL generator|constituent solids are independently closed/i);
 });

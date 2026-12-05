@@ -5,7 +5,7 @@ RadiusFillet Pro is a parametric jig set for corner-radius layout, router-templa
 ## Kit contents
 
 1. Four dual-radius corner templates, R10/R15, R20/R25, R30/R35, and R40/R45 mm. Raised alignment rails are unioned into the template bases with a 1 mm boolean embed.
-2. A four-pocket storage tray with keyed and socketed tray-to-tray dovetails. The former fixed pocket ribs are removed because they intersected a normally seated template. Outward key undersides are tapered at 45 degrees, avoiding unsupported horizontal cantilevers.
+2. A four-pocket storage tray with keyed and socketed tray-to-tray dovetails. The former fixed pocket ribs are removed because they intersected a normally seated template. Outward key undersides are tapered at 43 degrees, avoiding unsupported horizontal cantilevers.
 3. A fixed 90 degree center-finder and scribing gauge for nominal 10 to 60 mm stock.
 
 The repository also contains an editable OpenSCAD reference model and an offline HTML/SVG/JavaScript calculator with no CDN or network runtime dependency.

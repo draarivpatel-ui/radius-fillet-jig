@@ -33,7 +33,7 @@ module corner_template(r1 = radius_small, r2 = radius_large) {
 }
 
 module dovetail_key(size, center) {
-  // Reference approximation. The canonical STL trims the lower outside face at 45 degrees.
+  // Reference approximation. The canonical STL trims the lower outside face at 43 degrees.
   translate([0, 0, tray_base]) linear_extrude(height = tray_wall_height) polygon([[size, center - 3.6], [size + 3.6, center - 6.6], [size + 3.6, center + 6.6], [size, center + 3.6]]);
 }
 
